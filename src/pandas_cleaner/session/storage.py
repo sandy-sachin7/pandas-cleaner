@@ -7,6 +7,7 @@ import json
 import sqlite3
 from abc import ABC, abstractmethod
 from datetime import datetime
+from io import StringIO
 from pathlib import Path
 from typing import Any
 
@@ -134,7 +135,7 @@ class SQLiteStorage(SessionStorage):
 
             if result:
                 data_json, steps_json = result
-                df = pd.read_json(data_json) if data_json else None
+                df = pd.read_json(StringIO(data_json)) if data_json else None
                 steps = json.loads(steps_json) if steps_json else []
                 return df, steps
 
@@ -180,7 +181,7 @@ class SQLiteStorage(SessionStorage):
 
             if result:
                 session_id, data_json, steps_json = result
-                df = pd.read_json(data_json) if data_json else None
+                df = pd.read_json(StringIO(data_json)) if data_json else None
                 steps = json.loads(steps_json) if steps_json else []
                 return session_id, df, steps
 
